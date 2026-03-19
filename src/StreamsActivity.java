@@ -218,8 +218,10 @@ public class StreamsActivity {
      * mapToInt(Coin::value).sum() is the cleanest approach.
      */
     static int totalUncollectedCoinValue() {
-        // TODO
-        return -1;
+        return coins.stream()
+                .filter(coin -> !coin.collected)
+                .mapToInt(coin -> coin.value)
+                .sum();
     }
 
     /**
@@ -227,8 +229,9 @@ public class StreamsActivity {
      * Hint: filter alive, then allMatch()
      */
     static boolean allAliveEnemiesHealthy() {
-        // TODO
-        return false;
+        return enemies.stream()
+                .filter(enemy -> enemy.alive)
+                .allMatch(enemy -> enemy.hp >= 30);
     }
 
     /**
@@ -238,8 +241,15 @@ public class StreamsActivity {
      * Step 2: Filter enemies where hp > average, map to name, collect.
      */
     static List<String> aboveAverageHpNames() {
-        // TODO
-        return null;
+        double averageHp = enemies.stream()
+                .mapToInt(enemy -> enemy.hp)
+                .average()
+                .orElse(0);
+
+        return enemies.stream()
+                .filter(enemy -> enemy.hp >= averageHp)
+                .map(enemy -> enemy.name)
+                .toList();
     }
 
     // ─────────────────────────────────────────────
